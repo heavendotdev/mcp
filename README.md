@@ -1,61 +1,46 @@
 # Heaven MCP server
 
-Heaven (heaven.dev) gives you persistent Linux virtual machines, called
-Computers, with root access. Its hosted MCP server lets an agent create a
-Computer, run commands in it, move files in and out, publish its website,
-take and restore snapshots, and share it with people.
+[Heaven](https://heaven.dev) provides fast, reliable, and cheap sandboxes
+for coding agents. Give each task a Linux VM, run tests and reconnect to
+the same job after a disconnect.
 
-A Computer keeps its disk and keeps running after the conversation ends.
-Computers in a pool share their CPU, memory and storage, and a Computer's
-website is private until you open it to others.
+## Connect to a project
 
-## Connect
+Use the [Runtime MCP guide](https://heaven.dev/docs/mcp) to configure a
+project key through your client's secret settings. Check the API host in
+project settings before sending a key. Never paste it into a chat.
 
-Add this URL to an MCP client that supports Streamable HTTP and OAuth, and
-sign in when it asks:
-
-```
-https://heaven.dev/mcp
-```
-
-In VS Code, add it to `mcp.json`:
+Start with the [CLI](https://heaven.dev/docs/cli) in read-only mode.
+Set `HEAVEN_DOMAIN` and `HEAVEN_API_KEY` in the server's environment.
 
 ```json
 {
-  "servers": {
-    "heaven": { "type": "http", "url": "https://heaven.dev/mcp" }
+  "mcpServers": {
+    "heaven": { "command": "hvn", "args": ["mcp", "--read-only"] }
   }
 }
 ```
 
-## What it can do
+For an HTTPS client with project-key support, use the project's API host
+and `/mcp?read_only=true`. Give a status-only key to a client that only
+needs to list sandboxes and check requests. A key with file or result
+access can read those contents even in read-only mode.
 
-- Create, start, stop and delete Linux Computers
-- Run commands and move files in a Computer
-- Publish a Computer's website
-- Take and restore snapshots
-- Share Computers with people
+## Try it
 
-Each tool has a title and says whether it only reads, may destroy something
-and reaches outside your account (`readOnlyHint`, `destructiveHint`,
-`openWorldHint`), so a client can ask you before it runs one. A command can
-run for 30 seconds and returns up to 1 MiB of output.
+Ask the agent to list project sandboxes with `sandbox_list`. For changes,
+enable writes and grant only the actions the agent needs.
 
-`https://heaven.dev/mcp?read_only=1` offers only the tools that change
-nothing, `?tools=computers,snapshots` only some groups, and
-`?purchases=0` nothing that buys or refunds. The
-[MCP docs](https://heaven.dev/docs/mcp) list every option, and a local
-server that runs through the `heaven` CLI.
+- Create a sandbox with `sandbox_create`. Follow the ticket using
+  `sandbox_status` before running a command.
+- Run a command with `sandbox_exec`. If it is still pending, use the same
+  sandbox and job IDs with `sandbox_result` to collect output and exit status.
+- Use `sandbox_upload` and `sandbox_download` for files up to 1 MiB.
+- Keep files with `sandbox_stop` and boot fresh with `sandbox_start`.
+  On a standard sandbox, use `sandbox_suspend` and `sandbox_resume` to
+  keep processes and memory too. Check the [save type](https://heaven.dev/docs/saves).
 
-## Links
+Use a unique operation ID for each change. If the reply is lost, retry the
+same arguments with that ID. Disconnecting does not stop the sandbox.
 
-- Docs: https://heaven.dev/docs/mcp
-- Pricing: https://heaven.dev/pricing
-- Support: https://heaven.dev/docs/support, support@heaven.dev
-- Privacy: https://heaven.dev/privacy
-- Terms: https://heaven.dev/terms
-
-This repository holds the listing of the hosted server, which runs on
-heaven.dev. The server is listed in the
-[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=dev.heaven)
-as `dev.heaven/mcp`.
+[Agent setup](https://heaven.dev/docs/agents) · [Project permissions](https://heaven.dev/docs/keys) · [Support](mailto:support@heaven.dev)
