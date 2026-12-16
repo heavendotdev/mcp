@@ -4,7 +4,21 @@
 for coding agents. Give each task a Linux VM, run tests and reconnect to
 the same job after a disconnect.
 
-## Connect to a project
+## Connect a hosted client
+
+Use `https://heaven.dev/mcp` with an OAuth client. Keep the exact URL
+provided by an installed plugin, including `?purchases=0` when present.
+Sign in again after the migration. Old Computer grants do not transfer.
+
+Check the client and its return address. As a project member or owner,
+choose the workspace and project. Access starts read-only, which can
+include job output and files. Select **Allow changes** only if the agent
+may execute commands, write files and create, stop or delete sandboxes.
+Running sandboxes use [project credit](https://heaven.dev/docs/spending).
+
+If hosted sign-in is unavailable, use a project key with the local CLI.
+
+## Use a project key
 
 Use the [Runtime MCP guide](https://heaven.dev/docs/mcp) to configure a
 project key through your client's secret settings. Check the API host in
