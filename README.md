@@ -20,7 +20,7 @@ If hosted sign-in is unavailable, use a project key with the local CLI.
 
 ## Use a project key
 
-Use the [Runtime MCP guide](https://heaven.dev/docs/mcp) to configure a
+Use the [MCP guide](https://heaven.dev/docs/mcp) to configure a
 project key through your client's secret settings. Check the API host in
 project settings before sending a key. Never paste it into a chat.
 
