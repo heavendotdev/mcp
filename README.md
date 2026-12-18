@@ -27,6 +27,8 @@ If you choose **All Projects**, tell the agent which project to use for each
 task. Each tool needs the `project` ID unless the server URL already selects
 a project. Projects you join or create later need fresh approval.
 
+## Use a project key
+
 If your client requires a [project key](https://heaven.dev/docs/keys),
 check the address against **API host** in project **Settings** and store
 the bearer token in the client's secret settings. Use the read-only URL to
