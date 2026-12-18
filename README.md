@@ -1,60 +1,55 @@
 # Heaven MCP server
 
-[Heaven](https://heaven.dev) provides fast, reliable, and cheap sandboxes
-for coding agents. Give each task a Linux VM, run tests and reconnect to
-the same job after a disconnect.
+[Heaven](https://heaven.dev) gives coding agents isolated Linux sandboxes.
+Run tests in your project and reconnect to the same job after a disconnect.
 
-## Connect a hosted client
+## Connect your agent
 
-Use `https://heaven.dev/mcp` with an OAuth client. Keep the exact URL
-provided by an installed plugin, including `?purchases=0` when present.
-Sign in again after the migration. Old Computer grants do not transfer.
+In your client's MCP settings, add a remote server named `heaven`. Choose
+**Streamable HTTP** and paste one of these URLs.
 
-Check the client and its return address. As a project member or owner,
-choose the workspace and project. Access starts read-only, which can
-include job output and files. Select **Allow changes** only if the agent
+| Access | Server URL |
+| --- | --- |
+| Read-only | `https://heaven.dev/mcp?read_only=true` |
+| Choose permissions at sign-in | `https://heaven.dev/mcp` |
+
+Replace any local `hvn mcp` command with the remote URL. If an installed
+plugin uses `https://heaven.dev/mcp?purchases=0`, keep that exact address.
+Reconnect after migrating from Computers and approve access to your project.
+
+Sign in through the browser, check the client and its return address, then
+choose a project where you're a member or owner. Access starts read-only
+and includes files and job output. Select **Allow changes** only if the agent
 may execute commands, write files and create, stop or delete sandboxes.
 Running sandboxes use [project credit](https://heaven.dev/docs/spending).
 
-If hosted sign-in is unavailable, use a project key with the local CLI.
+If you choose **All Projects**, tell the agent which project to use for each
+task. Each tool needs the `project` ID unless the server URL already selects
+a project. Projects you join or create later need fresh approval.
 
-## Use a project key
-
-Use the [MCP guide](https://heaven.dev/docs/mcp) to configure a
-project key through your client's secret settings. Check the API host in
-project settings before sending a key. Never paste it into a chat.
-
-Start with the [CLI](https://heaven.dev/docs/cli) in read-only mode.
-Set `HEAVEN_DOMAIN` and `HEAVEN_API_KEY` in the server's environment.
-
-```json
-{
-  "mcpServers": {
-    "heaven": { "command": "hvn", "args": ["mcp", "--read-only"] }
-  }
-}
-```
-
-For an HTTPS client with project-key support, use the project's API host
-and `/mcp?read_only=true`. Give a status-only key to a client that only
-needs to list sandboxes and check requests. A key with file or result
-access can read those contents even in read-only mode.
+If your client requires a [project key](https://heaven.dev/docs/keys),
+check the address against **API host** in project **Settings** and store
+the bearer token in the client's secret settings. Use the read-only URL to
+restrict a broader key. Never paste a key or sign-in code into chat.
+See the [MCP guide](https://heaven.dev/docs/mcp) for a sample request.
 
 ## Try it
 
-Ask the agent to list project sandboxes with `sandbox_list`. For changes,
-enable writes and grant only the actions the agent needs.
+Ask the agent to list your project's sandboxes with `sandbox_list`. This
+check is free. An empty list means the connection worked.
+
+With changes allowed, ask the agent to run `uname -s` in a new sandbox.
 
 - Create a sandbox with `sandbox_create`. Follow the ticket using
-  `sandbox_status` before running a command.
-- Run a command with `sandbox_exec`. If it is still pending, use the same
+  `sandbox_status` until the sandbox is running.
+- Run the command with `sandbox_exec`. If it is still pending, use the same
   sandbox and job IDs with `sandbox_result` to collect output and exit status.
 - Use `sandbox_upload` and `sandbox_download` for files up to 1 MiB.
 - Keep files with `sandbox_stop` and boot fresh with `sandbox_start`.
-  On a standard sandbox, use `sandbox_suspend` and `sandbox_resume` to
-  keep processes and memory too. Check the [save type](https://heaven.dev/docs/saves).
+  On a memory-enabled size, use `sandbox_suspend` and `sandbox_resume` to
+  keep processes and memory too. Check the [save type](https://heaven.dev/docs/saves#confirm).
 
-Use a unique operation ID for each change. If the reply is lost, retry the
+Use a unique `operation` ID for each change. If the reply is lost, retry the
 same arguments with that ID. Disconnecting does not stop the sandbox.
 
 [Agent setup](https://heaven.dev/docs/agents) · [Project permissions](https://heaven.dev/docs/keys) · [Support](mailto:support@heaven.dev)
